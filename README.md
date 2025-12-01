@@ -1,5 +1,3 @@
-# Mehul Goswami — Portfolio
+# Mehul Goswami - Portfolio
 
-Developer portfolio.
-
-Live: https://hrdrontechnology-hub.github.io/personal/
+Portfolio created.
