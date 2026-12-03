@@ -1,3 +1,3 @@
 # Mehul Goswami — Portfolio
 
-Skills and projects added.
+Experience timeline added.
