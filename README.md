@@ -1,3 +1,3 @@
 # Mehul Goswami — Portfolio
 
-Portfolio created.
+Skills and projects added.
