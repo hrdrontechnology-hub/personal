@@ -1,3 +1,3 @@
 # Mehul Goswami — Portfolio
 
-Experience timeline added.
+Contact section added.
