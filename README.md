@@ -1,3 +1,5 @@
 # Mehul Goswami — Portfolio
 
-Contact section added.
+Developer portfolio.
+
+Live: https://hrdrontechnology-hub.github.io/personal/
