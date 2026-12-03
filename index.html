@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mehul Goswami | Developer Portfolio</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--dark:#050b14;--card:#0d1626;--accent:#38bdf8;--accent2:#a78bfa;--green:#34d399;--text:#f0f9ff;--muted:#94a3b8;--border:#1e3a5f33}
+body{font-family:'Segoe UI',system-ui,sans-serif;background:var(--dark);color:var(--text);overflow-x:hidden}
+/* NAV */
+nav{position:fixed;top:0;width:100%;background:rgba(5,11,20,.8);backdrop-filter:blur(16px);border-bottom:1px solid var(--border);z-index:100;display:flex;justify-content:space-between;align-items:center;padding:16px 48px}
+.logo{font-size:20px;font-weight:800;color:var(--accent)}
+.nav-links{display:flex;gap:28px;list-style:none}
+.nav-links a{color:var(--muted);text-decoration:none;font-size:14px;transition:.2s}
+.nav-links a:hover{color:var(--accent)}
+/* HERO */
+.hero{min-height:100vh;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:60px;padding:120px 80px 60px;max-width:1200px;margin:0 auto}
+@media(max-width:768px){.hero{grid-template-columns:1fr;padding:100px 24px 60px;text-align:center}.hero-visual{display:none}}
+.hero-tag{color:var(--accent);font-size:14px;font-weight:600;letter-spacing:1px;margin-bottom:16px}
+.hero h1{font-size:clamp(2.2rem,5vw,3.8rem);font-weight:800;line-height:1.15;margin-bottom:16px}
+.hero h1 span{background:linear-gradient(135deg,var(--accent),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.hero p{color:var(--muted);font-size:17px;line-height:1.75;margin-bottom:36px}
+.btn-row{display:flex;gap:14px;flex-wrap:wrap}
+.btn{padding:13px 28px;border-radius:8px;font-size:14px;font-weight:600;cursor:pointer;text-decoration:none;transition:.2s}
+.btn-primary{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#050b14;border:none}
+.btn-primary:hover{opacity:.85;transform:translateY(-1px)}
+.btn-outline{background:transparent;color:var(--text);border:1px solid #334155}
+.btn-outline:hover{border-color:var(--accent);color:var(--accent)}
+/* AVATAR */
+.hero-visual{position:relative;display:flex;justify-content:center}
+.avatar{width:280px;height:280px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--accent2));display:flex;align-items:center;justify-content:center;font-size:7rem;position:relative;z-index:1}
+.avatar::after{content:'';position:absolute;width:300px;height:300px;border-radius:50%;border:1px solid rgba(56,189,248,.2);animation:pulse 3s ease-in-out infinite}
+@keyframes pulse{0%,100%{transform:scale(1);opacity:.4}50%{transform:scale(1.08);opacity:.1}}
+/* SKILLS */
+section{padding:80px 48px;max-width:1200px;margin:0 auto}
+@media(max-width:768px){section{padding:60px 24px}}
+.section-label{color:var(--accent);font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;margin-bottom:10px}
+.section-title{font-size:clamp(1.8rem,3.5vw,2.5rem);font-weight:700;margin-bottom:14px}
+.section-sub{color:var(--muted);font-size:15px;line-height:1.7;max-width:540px}
+.skills-grid{display:flex;flex-wrap:wrap;gap:12px;margin-top:40px}
+.skill{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:12px 20px;font-size:14px;font-weight:500;display:flex;align-items:center;gap:10px;transition:.2s}
+.skill:hover{border-color:var(--accent);color:var(--accent)}
+/* PROJECTS */
+.proj-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:24px;margin-top:48px}
+.proj{background:var(--card);border:1px solid var(--border);border-radius:16px;overflow:hidden;transition:.3s}
+.proj:hover{border-color:var(--accent2);transform:translateY(-4px)}
+.proj-top{padding:32px 32px 20px;background:linear-gradient(135deg,rgba(56,189,248,.06),rgba(167,139,250,.06))}
+.proj-top h3{font-size:18px;margin-bottom:8px}
+.proj-top p{color:var(--muted);font-size:14px;line-height:1.6}
+.proj-tags{display:flex;flex-wrap:wrap;gap:8px;padding:16px 32px 20px}
+.tag{background:rgba(56,189,248,.08);color:var(--accent);font-size:12px;padding:4px 12px;border-radius:12px;border:1px solid rgba(56,189,248,.15)}
+.proj-links{display:flex;gap:16px;padding:0 32px 24px}
+.proj-links a{color:var(--muted);font-size:13px;text-decoration:none;transition:.2s}
+.proj-links a:hover{color:var(--accent)}
+/* EXPERIENCE */
+.timeline{margin-top:48px;position:relative}
+.timeline::before{content:'';position:absolute;left:20px;top:0;bottom:0;width:1px;background:var(--border)}
+.tl-item{margin-bottom:36px;padding-left:52px;position:relative}
+.tl-dot{width:14px;height:14px;border-radius:50%;background:var(--accent);position:absolute;left:14px;top:4px;border:2px solid var(--dark)}
+.tl-date{color:var(--accent);font-size:12px;font-weight:600;letter-spacing:.5px;margin-bottom:4px}
+.tl-title{font-size:16px;font-weight:600;margin-bottom:4px}
+.tl-co{color:var(--muted);font-size:14px;margin-bottom:8px}
+.tl-desc{color:var(--muted);font-size:14px;line-height:1.65}
+/* CONTACT */
+.contact-wrap{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:56px;text-align:center;max-width:640px;margin:48px auto 0}
+.contact-links{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;margin-top:28px}
+.clink{background:var(--dark);border:1px solid var(--border);padding:12px 24px;border-radius:10px;color:var(--text);text-decoration:none;font-size:14px;font-weight:600;display:flex;align-items:center;gap:10px;transition:.2s}
+.clink:hover{border-color:var(--accent);color:var(--accent)}
+footer{text-align:center;padding:28px;color:var(--muted);font-size:13px;border-top:1px solid var(--border)}
+</style>
+</head>
+<body>
+
+<nav>
+  <span class="logo">&lt;MG /&gt;</span>
+  <ul class="nav-links">
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<div class="hero">
+  <div>
+    <div class="hero-tag">ðŸ‘‹ Hello, I'm</div>
+    <h1>Mehul <span>Goswami</span></h1>
+    <p>Full-stack developer building modern web applications, CRM systems, and intelligent tools. Passionate about clean code and great user experiences.</p>
+    <div class="btn-row">
+      <a href="#projects" class="btn btn-primary">View Projects</a>
+      <a href="#contact" class="btn btn-outline">Get in Touch</a>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="avatar">ðŸ‘¨â€ðŸ’»</div>
+  </div>
+</div>
+
+<section id="skills">
+  <div class="section-label">What I Know</div>
+  <h2 class="section-title">Skills & Technologies</h2>
+  <p class="section-sub">Technologies I work with to build full-stack products from scratch.</p>
+  <div class="skills-grid">
+    <div class="skill">âš›ï¸ React</div>
+    <div class="skill">ðŸŸ¨ JavaScript</div>
+    <div class="skill">ðŸŸ¦ TypeScript</div>
+    <div class="skill">ðŸŸ¢ Node.js</div>
+    <div class="skill">ðŸ˜ PostgreSQL</div>
+    <div class="skill">ðŸ Python</div>
+    <div class="skill">ðŸŽ¨ CSS / Tailwind</div>
+    <div class="skill">âš¡ Vite</div>
+    <div class="skill">ðŸ³ Docker</div>
+    <div class="skill">â˜ï¸ AWS</div>
+    <div class="skill">ðŸ”§ Git & GitHub</div>
+    <div class="skill">ðŸ“Š Chart.js</div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="section-label">What I've Built</div>
+  <h2 class="section-title">Featured Projects</h2>
+  <p class="section-sub">Real-world applications built with modern stacks.</p>
+  <div class="proj-grid">
+    <div class="proj">
+      <div class="proj-top"><h3>CRM Management System</h3><p>Full-featured CRM with client management, deal tracking, activity logs, and analytics dashboard.</p></div>
+      <div class="proj-tags"><span class="tag">React</span><span class="tag">Node.js</span><span class="tag">PostgreSQL</span></div>
+      <div class="proj-links"><a href="https://github.com/mehulgoswami/crm-management-system" target="_blank">â†— GitHub</a></div>
+    </div>
+    <div class="proj">
+      <div class="proj-top"><h3>Employee Management System</h3><p>HR tool for managing employees, attendance, payroll, and department operations.</p></div>
+      <div class="proj-tags"><span class="tag">React</span><span class="tag">Node.js</span><span class="tag">PostgreSQL</span></div>
+      <div class="proj-links"><a href="https://github.com/mehulgoswami/employee-management-system" target="_blank">â†— GitHub</a></div>
+    </div>
+    <div class="proj">
+      <div class="proj-top"><h3>Sales Analytics Dashboard</h3><p>Real-time sales data visualisation with charts, KPIs, and exportable reports.</p></div>
+      <div class="proj-tags"><span class="tag">React</span><span class="tag">Chart.js</span><span class="tag">Node.js</span></div>
+      <div class="proj-links"><a href="https://github.com/mehulgoswami/sales-analytics-dashboard" target="_blank">â†— GitHub</a></div>
+    </div>
+    <div class="proj">
+      <div class="proj-top"><h3>File Manager App</h3><p>Cloud-ready file manager with upload, folder structure, preview, and sharing features.</p></div>
+      <div class="proj-tags"><span class="tag">React</span><span class="tag">Node.js</span><span class="tag">AWS S3</span></div>
+      <div class="proj-links"><a href="https://github.com/mehulgoswami/file-manager" target="_blank">â†— GitHub</a></div>
+    </div>
+    <div class="proj">
+      <div class="proj-top"><h3>Client Payment Manager</h3><p>Payment tracking dashboard with client profiles, recurring billing, invoice generation, and OneDrive sync.</p></div>
+      <div class="proj-tags"><span class="tag">Node.js</span><span class="tag">HTML/CSS</span><span class="tag">OneDrive</span></div>
+      <div class="proj-links"><a href="#" target="_blank">â†— GitHub</a></div>
+    </div>
+    <div class="proj">
+      <div class="proj-top"><h3>GitHub Project Studio</h3><p>Local web tool to browse GitHub repos, edit files, commit changes, and create AI-powered projects.</p></div>
+      <div class="proj-tags"><span class="tag">Node.js</span><span class="tag">GitHub API</span><span class="tag">HTML/CSS</span></div>
+      <div class="proj-links"><a href="https://github.com/mehulgoswami" target="_blank">â†— GitHub</a></div>
+    </div>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="section-label">Where I've Been</div>
+  <h2 class="section-title">Experience</h2>
+  <div class="timeline">
+    <div class="tl-item">
+      <div class="tl-dot"></div>
+      <div class="tl-date">2022 â€” Present</div>
+      <div class="tl-title">Full-Stack Developer</div>
+      <div class="tl-co">DRON TECHNOLOGY</div>
+      <div class="tl-desc">Leading development of internal tools, client dashboards, and automation systems. Built CRM, EMS, and analytics platforms used by 30+ clients.</div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot"></div>
+      <div class="tl-date">2020 â€” 2022</div>
+      <div class="tl-title">Junior Web Developer</div>
+      <div class="tl-co">Freelance</div>
+      <div class="tl-desc">Designed and built responsive websites and web apps for small businesses. Delivered 15+ projects across different industries.</div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="contact-wrap">
+    <h2>Let's Connect</h2>
+    <p style="color:var(--muted);margin-top:8px;font-size:15px">Open to freelance projects, collaborations, and new opportunities.</p>
+    <div class="contact-links">
+      <a href="mailto:mehul@drontechnology.com" class="clink">ðŸ“§ Email</a>
+      <a href="https://github.com/mehulgoswami" class="clink" target="_blank">ðŸ™ GitHub</a>
+      <a href="https://github.com/hrdrontechnology-hub" class="clink" target="_blank">ðŸ¢ Org GitHub</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>Â© 2026 Mehul Goswami Â· Built with care</p>
+</footer>
+
+</body>
+</html>
